@@ -25,20 +25,27 @@ export const formReducer = (state: FormState, action: FormAction) => {
         ...state,
         isValid: false,
         validState: { ...INITIAL_STATE.validState },
-      };
+      } as FormState;
 
     case actionTypes.UPDATE_FORM_DATA: {
-      const { formData } = action.payload as { formData: Partial<FormData> };
+      const { payload } = action;
+      const validState = { ...state.validState };
+
+      for (const key in payload) {
+        if (key in validState) {
+          validState[key as keyof ValidState] = true;
+        }
+      }
 
       return {
         ...state,
-        validState: { ...INITIAL_STATE.validState },
+        validState,
         isValid: false,
         formData: {
-          ...INITIAL_STATE.formData,
-          ...formData,
+          ...state.formData,
+          ...payload,
         },
-      };
+      } as FormState;
     }
 
     case actionTypes.VALIDATE: {
@@ -52,16 +59,16 @@ export const formReducer = (state: FormState, action: FormAction) => {
             key,
             Boolean(formData[key as keyof FormData]),
           ]),
-      );
+      ) as unknown as ValidState;
 
       return {
         validState,
         formData,
         isValid: Object.values(validState).every((val) => val),
-      };
+      } as FormState;
     }
 
     default:
-      break;
+      return state;
   }
 };

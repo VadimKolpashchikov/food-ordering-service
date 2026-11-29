@@ -1,6 +1,5 @@
 import Input from '@/components/UI/Input/Input';
 import Title from '@/components/UI/Title/Title';
-import ColumnPageLayout from '@/layouts/ColumnPageLayout/ColumnPageLayout';
 import SearchSvg from '@/assets/svg/search.svg?react';
 import styles from './MenuPage.module.scss';
 import { ProductList } from '@/components/product/ProductList/ProductList';
@@ -10,6 +9,7 @@ import type { IProduct } from '@/types/Product.interface';
 import Loader from '@/components/Loader/Loader';
 import axios from 'axios';
 import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
+import ColumnPageLayout from '@/router/components/layouts/ColumnPageLayout/ColumnPageLayout';
 
 export default function MenuPage() {
   const [products, setProducts] = useState<IProduct[]>([]);

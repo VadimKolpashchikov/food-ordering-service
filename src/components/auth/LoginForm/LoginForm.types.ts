@@ -20,9 +20,7 @@ export type FormAction = {
   type: 'RESET_VALIDITY';
 } | {
   type: 'UPDATE_FORM_DATA';
-  payload: {
-    formData: Partial<FormData>;
-  };
+  payload: Partial<FormData>;
 } | {
   type: 'VALIDATE';
 };

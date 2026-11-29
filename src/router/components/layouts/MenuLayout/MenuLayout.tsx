@@ -1,7 +1,7 @@
 import { Outlet, useNavigation } from 'react-router';
 import styles from './MenuLayout.module.scss';
-import SideMenu from '../../components/SideMenu/SideMenu';
 import Loader from '@/components/Loader/Loader';
+import SideMenu from '@/components/SideMenu/SideMenu';
 
 export default function MenuLayout() {
   const navigation = useNavigation();

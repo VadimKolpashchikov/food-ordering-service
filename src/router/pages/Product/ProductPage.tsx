@@ -1,5 +1,5 @@
 import Title from '@/components/UI/Title/Title';
-import ColumnPageLayout from '@/layouts/ColumnPageLayout/ColumnPageLayout';
+import ColumnPageLayout from '@/router/components/layouts/ColumnPageLayout/ColumnPageLayout';
 import type { IProduct } from '@/types/Product.interface';
 import { useLoaderData, useParams } from 'react-router';
 

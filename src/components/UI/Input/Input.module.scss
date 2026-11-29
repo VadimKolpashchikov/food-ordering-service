@@ -8,7 +8,7 @@
   cursor: text;
 
   &:focus-within,
-  &:hover:not(.input_invalid) {
+  &:hover:not(.invalid) {
     outline: none;
     border: 1px solid $border-color-400;
   }

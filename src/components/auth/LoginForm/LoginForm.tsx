@@ -1,27 +1,29 @@
 import Input from '@/components/UI/Input/Input';
 import styles from '../AuthForm.module.scss';
 import Button from '@/components/UI/Button/Button';
+import { useFormOptions } from './useFormOptions.hook';
+import type { FormData } from './LoginForm.types';
+import { useEffect } from 'react';
 
-export default function LoginForm() {
-  const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    console.log(e);
+export default function LoginForm({ onSubmit }: { onSubmit?: (formData: FormData) => void }) {
+  const {
+    actions, formData, isValid, fields,
+  } = useFormOptions();
+
+  const submitHandler = (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    actions.validate();
   };
 
-  return (
-    <form className={styles['auth-form']} onSubmit={onSubmit}>
-      <Input
-        className={styles['auth-form__field']}
-        label="Email"
-        name="email"
-        placeholder="Email"
-      />
+  useEffect(() => {
+    if (isValid) {
+      onSubmit?.(formData);
+    }
+  }, [isValid, onSubmit, formData]);
 
-      <Input
-        className={styles['auth-form__field']}
-        name="password"
-        label="Пароль"
-        placeholder="Пароль"
-      />
+  return (
+    <form className={styles['auth-form']} onSubmit={submitHandler}>
+      {fields.map((field) => (<Input key={field.name} {...field} />))}
 
       <Button
         type="submit"
