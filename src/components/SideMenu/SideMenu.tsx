@@ -6,8 +6,12 @@ import CartSvg from '@/assets/svg/cart.svg?react';
 import MenuSvg from '@/assets/svg/menu.svg?react';
 import PowerSvg from '@/assets/svg/power.svg?react';
 import cn from 'classnames';
+import { useAppDispatch } from '@/store/store.ts';
+import { userActions } from '@/store/slices/user.slice.ts';
 
 export default function SideMenu() {
+  const dispatch = useAppDispatch();
+
   return (
     <div className={styles['side-menu']}>
       <div className={styles['side-menu__user-info']}>
@@ -48,6 +52,7 @@ export default function SideMenu() {
           icon="start"
           className={styles['exit-action']}
           type="button"
+          onClick={() => dispatch(userActions.removeJwt())}
         >
           <PowerSvg />
           Выйти

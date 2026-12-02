@@ -9,15 +9,18 @@ import { PREFIX } from '@/const/API';
 import { useState } from 'react';
 import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
 import type LoginResponse from '@/types/LoginResponse.interface';
+import { useAppDispatch } from '@/store/store';
+import { userActions } from '@/store/slices/user.slice';
 
 export default function LoginPage() {
   const [error, setError] = useState<unknown>(null);
+  const dispatch = useAppDispatch();
 
   const sendLogin = async (formData: FormData) => {
     try {
       const { data } = await axios.post<LoginResponse>(`${PREFIX}/auth/login`, formData);
       setError(null);
-      localStorage.setItem('jwt', data.access_token);
+      dispatch(userActions.addJwt(data.access_token));
     }
     catch (e) {
       setError(e);

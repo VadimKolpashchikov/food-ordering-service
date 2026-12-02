@@ -1,8 +1,9 @@
 import routes from '@/router/routes';
+import { useAppStore } from '@/store/store';
 import { Navigate, Outlet } from 'react-router';
 
 export function AlreadyAuth() {
-  const jwt = localStorage.getItem('jwt');
+  const jwt = useAppStore((state) => state.user.jwt);
 
   if (jwt) {
     return <Navigate to={routes.main.path} replace />;
