@@ -1,11 +1,18 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { loadState, saveState } from '../helpers/storage';
 
 export interface UserState {
   jwt: string | null;
 }
 
+export interface UserStorageState {
+  jwt: string | null;
+}
+
+const USER_STATE_KEY = 'userData';
+
 const initialState: UserState = {
-  jwt: localStorage.getItem('jwt'),
+  jwt: loadState<UserStorageState>(USER_STATE_KEY)?.jwt ?? null,
 };
 
 export const userSlice = createSlice({
@@ -14,11 +21,23 @@ export const userSlice = createSlice({
   reducers: {
     addJwt: (state, action: PayloadAction<string>) => {
       state.jwt = action.payload;
-      localStorage.setItem('jwt', action.payload);
+
+      const userData = loadState<UserStorageState>(USER_STATE_KEY);
+      saveState(USER_STATE_KEY, {
+        ...userData,
+        jwt: action.payload,
+      });
     },
     removeJwt: (state) => {
       state.jwt = null;
-      localStorage.removeItem('jwt');
+      const userData = loadState<UserStorageState>(USER_STATE_KEY);
+
+      if (userData) {
+        saveState(USER_STATE_KEY, {
+          ...userData,
+          jwt: null,
+        });
+      }
     },
   },
 });
