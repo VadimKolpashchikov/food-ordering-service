@@ -1,14 +1,21 @@
 .product-list {
   display: grid;
+  align-items: stretch;
   grid-template-columns: repeat(2, 1fr);
   column-gap: 45px;
   row-gap: 35px;
 
   &__link {
+    display: flex;
+    flex-direction: column;
     transition: 0.2s ease;
 
     &:hover {
       transform: translateY(-2px);
+    }
+
+    & > * {
+      flex-grow: 1;
     }
   }
 
