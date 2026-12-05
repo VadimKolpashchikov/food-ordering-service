@@ -52,7 +52,7 @@ export default function SideMenu() {
           icon="start"
           className={styles['exit-action']}
           type="button"
-          onClick={() => dispatch(userActions.removeJwt())}
+          onClick={() => dispatch(userActions.logout())}
         >
           <PowerSvg />
           Выйти
