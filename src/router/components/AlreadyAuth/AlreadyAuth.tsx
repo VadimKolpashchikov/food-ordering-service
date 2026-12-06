@@ -1,5 +1,5 @@
 import routes from '@/router/routes';
-import { useAppStore } from '@/store/store';
+import { useAppStore } from '@/store/hooks';
 import { Navigate, Outlet } from 'react-router';
 
 export function AlreadyAuth() {

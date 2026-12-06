@@ -35,9 +35,6 @@ export default createBrowserRouter([
             path: routes.product.path,
             Component: ProductPage,
             loader: async ({ params }) => {
-              await new Promise((resolve) => {
-                setTimeout(resolve, 2000);
-              });
               const { data } = await axios.get(`${PREFIX}/products/${params.id}/`);
               return data;
             },

@@ -5,13 +5,12 @@ import AuthFormComment from '@/components/auth/AuthFormComment/AuthFormComment';
 import routes from '@/router/routes';
 import type { FormData } from '@/components/auth/LoginForm/LoginForm.types';
 import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
-import { useAppDispatch, useAppStore } from '@/store/store';
 import { login } from '@/store/slices/user.slice';
 import Loader from '@/components/Loader/Loader';
+import { useAppDispatch, useAppStore } from '@/store/hooks';
 
 export default function LoginPage() {
-  const loginError = useAppStore((state) => state.user.loginError);
-  const isLoading = useAppStore((state) => state.user.loginLoading);
+  const { error, loading } = useAppStore((state) => state.user);
   const dispatch = useAppDispatch();
 
   const sendLogin = async (formData: FormData) => {
@@ -22,11 +21,11 @@ export default function LoginPage() {
     <div className={styles['login-page']}>
       <Title>Вход</Title>
 
-      {!!loginError && <ErrorMessage error={loginError} />}
+      {!!error && <ErrorMessage error={error} />}
 
-      {isLoading && (<Loader />)}
+      {loading && (<Loader />)}
 
-      {!isLoading && (
+      {!loading && (
         <>
           <LoginForm onSubmit={sendLogin} />
 

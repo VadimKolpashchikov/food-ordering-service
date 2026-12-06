@@ -29,7 +29,6 @@ export default defineConfig([
       globals: globals.browser,
     },
     rules: {
-      'max-params': ['error', 2],
       '@stylistic/exp-jsx-props-style': ['error', {
         singleLine: { maxItems: 2 },
         multiLine: { minItems: 0 },
@@ -60,7 +59,7 @@ export default defineConfig([
         },
       }],
       '@stylistic/object-property-newline': ['error', {
-        allowAllPropertiesOnSameLine: false,
+        allowAllPropertiesOnSameLine: true,
       }],
     },
   },
