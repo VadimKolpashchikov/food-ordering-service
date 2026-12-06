@@ -2,10 +2,10 @@ import { configureStore, createAction, createListenerMiddleware, type TypedStart
 import UserReducer from './slices/user.slice';
 import { getProfile } from './slices/user.slice';
 
-export const listenerMiddleware = createListenerMiddleware();
-export const startAppListening = listenerMiddleware
+const listenerMiddleware = createListenerMiddleware();
+const startAppListening = listenerMiddleware
   .startListening as TypedStartListening<RootState, AppDispatch>;
-export const appInitialized = createAction('app/initialized');
+const appInitialized = createAction('app/initialized');
 
 startAppListening({
   predicate: (action, currentState, previousState) => {

@@ -5,13 +5,18 @@ import AuthFormComment from '@/components/auth/AuthFormComment/AuthFormComment';
 import routes from '@/router/routes';
 import type { FormData } from '@/components/auth/LoginForm/LoginForm.types';
 import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
-import { login } from '@/store/slices/user.slice';
+import { login, userActions } from '@/store/slices/user.slice';
 import Loader from '@/components/Loader/Loader';
 import { useAppDispatch, useAppStore } from '@/store/hooks';
+import { useEffect } from 'react';
 
 export default function LoginPage() {
   const { error, loading } = useAppStore((state) => state.user);
   const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(userActions.resetError());
+  }, [dispatch]);
 
   const sendLogin = async (formData: FormData) => {
     dispatch(login(formData));

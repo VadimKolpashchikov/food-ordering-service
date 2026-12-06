@@ -41,7 +41,20 @@ export const login = createAppAsyncThunk('user/login',
   },
 );
 
-export const getProfile = createAppAsyncThunk('user/profile', async (_, thunkAPI) => {
+export const register = createAppAsyncThunk('user/register',
+  async (params: { email: string; password: string; name: string }) => {
+    try {
+      const { data } = await axios.post<IUserLoginResponse>(`${PREFIX}/auth/register`, params);
+      return data;
+    }
+    catch (e) {
+      if (e instanceof AxiosError) {
+        throw new Error(e.response?.data.message ?? e, { cause: e });
+      }
+    }
+  });
+
+export const getProfile = createAppAsyncThunk('user/getProfile', async (_, thunkAPI) => {
   try {
     const { jwt } = thunkAPI.getState().user;
     const { data } = await axios.get<IUserProfile>(`${PREFIX}/user/profile`, {
@@ -73,10 +86,22 @@ export const userSlice = createSlice({
         });
       }
     },
+    resetError: (state) => {
+      state.error = null;
+    },
   },
   extraReducers: (builder) => {
     builder
       .addCase(login.fulfilled, (state, action) => {
+        const jwt = action.payload?.access_token ?? null;
+        state.jwt = jwt;
+
+        const userData = loadState<UserStorageState>(USER_STATE_KEY);
+        saveState(USER_STATE_KEY, { ...userData, jwt });
+      });
+
+    builder
+      .addCase(register.fulfilled, (state, action) => {
         const jwt = action.payload?.access_token ?? null;
         state.jwt = jwt;
 
