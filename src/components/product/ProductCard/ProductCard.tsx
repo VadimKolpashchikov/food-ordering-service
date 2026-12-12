@@ -5,8 +5,17 @@ import Button from '@/components/UI/Button/Button';
 import ProductPrice from '../ProductPrice/ProductPrice';
 import ProductRating from '../ProductRating/ProductRating';
 import CartTransparentSvg from '@/assets/svg/cart-transparent.svg?react';
+import { useAppDispatch } from '@/store/hooks';
+import { cartActions } from '@/store/slices/cart.slice';
+import type { MouseEvent } from 'react';
 
 export default function ProductCard({ data }: { data: IProduct }) {
+  const dispatch = useAppDispatch();
+  const addToCart = (e: MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    dispatch(cartActions.add(data.id));
+  };
+
   return (
     <div className={styles['product-card']}>
       <div className={styles['product-card__top']}>
@@ -16,7 +25,13 @@ export default function ProductCard({ data }: { data: IProduct }) {
 
         <div className={styles['product-card__top-info']}>
           <ProductPrice value={data.price} />
-          <Button size="m" icon="only"><CartTransparentSvg /></Button>
+          <Button
+            size="m"
+            icon="only"
+            onClick={addToCart}
+          >
+            <CartTransparentSvg />
+          </Button>
         </div>
 
         <ProductRating className={styles['product-card__rating']} value={data.rating} />

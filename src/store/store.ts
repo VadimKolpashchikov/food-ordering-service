@@ -1,5 +1,6 @@
 import { configureStore, createAction, createListenerMiddleware, type TypedStartListening } from '@reduxjs/toolkit';
 import UserReducer from './slices/user.slice';
+import CartReducer from './slices/cart.slice';
 import { getProfile } from './slices/user.slice';
 
 const listenerMiddleware = createListenerMiddleware();
@@ -20,6 +21,7 @@ startAppListening({
 const store = configureStore({
   reducer: {
     user: UserReducer,
+    cart: CartReducer,
   },
   middleware: (getDefaultMiddleware) => getDefaultMiddleware()
     .concat(listenerMiddleware.middleware),

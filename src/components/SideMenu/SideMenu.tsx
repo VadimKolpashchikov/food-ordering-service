@@ -8,10 +8,14 @@ import PowerSvg from '@/assets/svg/power.svg?react';
 import cn from 'classnames';
 import { userActions } from '@/store/slices/user.slice.ts';
 import { useAppDispatch, useAppStore } from '@/store/hooks/index.ts';
+import type { CartProduct } from '@/store/slices/cart.slice.ts';
 
 export default function SideMenu() {
   const profile = useAppStore((store) => store.user.profile);
   const dispatch = useAppDispatch();
+  const cartItemsCount = useAppStore((state) => (Object.values(state.cart.items) as CartProduct[])
+    .reduce((acc: number, { count }: CartProduct) => acc + count, 0),
+  );
 
   return (
     <div className={styles['side-menu']}>
@@ -43,7 +47,11 @@ export default function SideMenu() {
         >
           <CartSvg />
           Корзина
-          <div className={styles['side-menu__menu-item-counter']}>2</div>
+          {!!cartItemsCount && (
+            <div className={styles['side-menu__menu-item-counter']}>
+              {cartItemsCount}
+            </div>
+          )}
         </NavLink>
       </div>
 
