@@ -6,6 +6,7 @@
   &_primary {
     color: $light-color-0;
     background: $primary-color-400;
+    border: 1px solid $primary-color-400;
 
     &:hover {
       background: $primary-color-600;
@@ -56,5 +57,11 @@
         padding-inline-end: 8px;
       }
     }
+  }
+
+  &_disabled {
+    opacity: 0.5;
+    box-shadow: none;
+    pointer-events: none;
   }
 }

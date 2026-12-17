@@ -30,12 +30,13 @@ export default function CartItem({ data }: CartItemProps) {
 
       <div className={styles['cart-item__content-wrap']}>
         <div className={styles['cart-item__text-wrap']}>
-          <Title level={4}>{data.name}</Title>
-          <ProductPrice value={data.price} />
+          <Title className={styles['cart-item__name']} level={4}>{data.name}</Title>
+          <ProductPrice className={styles['cart-item__price']} value={data.price} />
         </div>
 
         <div className={styles['cart-item__controls-wrap']}>
           <Button
+            className={styles['cart-item__decrement']}
             size="m"
             icon="only"
             onClick={decrease}
@@ -44,13 +45,14 @@ export default function CartItem({ data }: CartItemProps) {
             <MinusSvg />
           </Button>
 
-          <span>
+          <span className={styles['cart-item__count']}>
             {' '}
-            {data.count}
+            {data.count < 10 ? `0${data.count}` : data.count}
             {' '}
           </span>
 
           <Button
+            className={styles['cart-item__increment']}
             size="m"
             icon="only"
             onClick={increase}
@@ -59,6 +61,7 @@ export default function CartItem({ data }: CartItemProps) {
           </Button>
 
           <Button
+            className={styles['cart-item__delete']}
             size="m"
             icon="only"
             onClick={remove}

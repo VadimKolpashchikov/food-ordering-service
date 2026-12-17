@@ -10,11 +10,14 @@ function Button({
   className,
   size = 'l',
   icon,
+  disabled,
   onClick,
   ...props
 }: ButtonProps) {
   const clickHandler = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+    if (disabled) return;
+
     onClick?.(e);
   };
 
@@ -30,8 +33,10 @@ function Button({
         styles[`button_size-${size}`],
         { [styles[`button_icon`]]: icon },
         { [styles[`button_icon-${icon}`]]: icon },
+        { [styles[`button_disabled`]]: disabled },
       )}
       onClick={clickHandler}
+      disabled={disabled}
     >
       {children}
     </button>

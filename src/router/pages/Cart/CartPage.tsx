@@ -28,6 +28,7 @@ export default function CartPage() {
   return (
     <ColumnPageLayout
       header={<Title>Корзина</Title>}
+      maxWidth={520}
     >
       <CartList products={products} />
     </ColumnPageLayout>
