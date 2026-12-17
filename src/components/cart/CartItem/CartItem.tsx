@@ -20,7 +20,9 @@ export default function CartItem({ data }: CartItemProps) {
     dispatch(cartActions.setItem({ id, count: count - 1 }));
   };
 
-  const remove = () => {};
+  const remove = () => {
+    dispatch(cartActions.remove(data.id));
+  };
 
   return (
     <div className={styles['cart-item']}>
